@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot Sederhana</title>
+
+<!-- PyScript: menjalankan Chatbot -->
+<link rel="stylesheet" href="https://pyscript.net/releases/2025.11.2/core.css">
+<script type="module" src="https://pyscript.net/releases/2025.11.2/core.js"></script>
+
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --text:#1f2430; --user:#2f6fed; --bot:#e6e9ef; --border:#d6dae2; --warn:#fff6dd; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --card:#1d2026; --text:#e8eaee; --user:#3b78f0; --bot:#2a2e36; --border:#363b45; --warn:#3a3320; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,sans-serif;
+         display:flex; justify-content:center; padding:16px; }
+  .chat { width:100%; max-width:640px; height:92vh; background:var(--card); border:1px solid var(--border);
+          border-radius:12px; display:flex; flex-direction:column; overflow:hidden; }
+  header { padding:12px 16px; font-weight:600; border-bottom:1px solid var(--border);
+           display:flex; justify-content:space-between; align-items:center; }
+  #ganti { display:none; background:none; border:1px solid var(--border); color:var(--text);
+           padding:4px 10px; border-radius:6px; font-size:13px; cursor:pointer; }
+  #kunci { display:none; padding:12px 16px; background:var(--warn); border-bottom:1px solid var(--border);
+           font-size:14px; line-height:1.5; }
+  #kunci a { color:var(--user); }
+  #kunci .baris { display:flex; gap:8px; margin-top:8px; }
+  #pesan { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .bubble { max-width:85%; padding:9px 13px; border-radius:14px; line-height:1.5;
+            word-wrap:break-word; white-space:pre-wrap; }
+  .bot { background:var(--bot); align-self:flex-start; }
+  .user { background:var(--user); color:#fff; align-self:flex-end; }
+  form { display:flex; gap:8px; padding:12px; border-top:1px solid var(--border); }
+  input { flex:1; padding:10px 12px; border:1px solid var(--border); border-radius:8px;
+          background:var(--bg); color:var(--text); font-size:16px; min-width:0; }
+  button.utama { padding:10px 16px; border:0; border-radius:8px; background:var(--user);
+                 color:#fff; font-size:16px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+</style>
+</head>
+<body>
+<div class="chat">
+  <header>
+    <span>Chatbot Sederhana</span>
+    <button id="ganti" type="button">Ganti API key</button>
+  </header>
+
+  <div id="kunci">
+    Untuk memakai chatbot ini, tempel API key Gemini milikmu.
+    Dapatkan gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.
+    Key hanya disimpan di browser ini dan tidak dikirim ke tempat lain selain Google.
+    <div class="baris">
+      <input id="inputKunci" type="password" placeholder="Tempel API key di sini" autocomplete="off">
+      <button id="simpanKunci" class="utama" type="button">Simpan</button>
+    </div>
+  </div>
+
+  <div id="pesan">
+    <div id="muat" class="bubble bot">Menjalankan Chatbot, tunggu beberapa detik...</div>
+  </div>
+
+  <form id="form">
+    <input id="input" type="text" placeholder="Tanyakan apa saja..." autocomplete="off" disabled>
+    <button id="tombol" class="utama" type="submit" disabled>Kirim</button>
+  </form>
+</div>
+
+<!-- Seluruh logika chatbot ditulis dengan Python di file main.py -->
+<script type="py" src="./main.py"></script>
+</body>
+</html>
