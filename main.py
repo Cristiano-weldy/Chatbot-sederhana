@@ -3,7 +3,7 @@ import json
 
 from pyscript import document, fetch, when, window
 
-GEMINI_API_KEY = "AQ.Ab8RN6J7OjPj_9nN00ykJN_9Jxwrvpz_9G0p8BCT9dAYHnNWHg"
+GEMINI_API_KEY = "AQ.Ab8RN6J1Sat1do3WYjWuhuXSknxsBQHZP2-C3HsIuaH3ovfqTQ"
 
 DAFTAR_MODEL = [
     "gemini-3.8-flash",
